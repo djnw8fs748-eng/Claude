@@ -22,20 +22,19 @@ This document provides comprehensive guidance for AI assistants (like Claude) wo
 ## Project Overview
 
 ### Purpose
-<!-- Describe what this project does and its main purpose -->
-*To be filled: Add project description, goals, and target audience*
+A configuration and documentation repository for Claude Code (Anthropic's AI coding CLI). This repo stores guidance, conventions, and project-specific instructions that AI assistants use when working on this codebase.
 
 ### Tech Stack
-<!-- List the main technologies, frameworks, and tools used -->
-*To be filled: e.g., Node.js, React, TypeScript, PostgreSQL, etc.*
+- Claude Code CLI (AI assistant tool)
+- Git for version control
+- Markdown for documentation
 
 ### Project Status
-<!-- Current development phase and maturity level -->
-*To be filled: e.g., Alpha, Beta, Production, Active Development*
+Active - documentation evolves as Claude Code usage patterns are established.
 
 ### Key Dependencies
-<!-- List critical dependencies and their versions -->
-*To be filled: Add package.json or requirements.txt highlights*
+- Claude Code (`claude` CLI) for AI-assisted development
+- Git with branch-based workflow for all changes
 
 ---
 
@@ -45,42 +44,25 @@ This document provides comprehensive guidance for AI assistants (like Claude) wo
 
 ```
 /
-├── src/              # Source code
-│   ├── components/   # UI components (if applicable)
-│   ├── services/     # Business logic and services
-│   ├── utils/        # Utility functions and helpers
-│   ├── types/        # Type definitions
-│   └── config/       # Configuration files
-├── tests/            # Test files
-├── docs/             # Additional documentation
-├── scripts/          # Build and utility scripts
-├── public/           # Static assets (if applicable)
-└── dist/             # Build output (generated)
+└── CLAUDE.md         # AI assistant guide and project conventions (this file)
 ```
 
-*Note: Update this structure as the project evolves*
+*Note: Update this structure as the project evolves and more files are added*
 
 ### Key Files and Their Purpose
 
 | File/Directory | Purpose | When to Modify |
 |---------------|---------|----------------|
-| `README.md` | Project documentation and setup instructions | When adding features or changing setup |
-| `package.json` | Node.js dependencies and scripts | When adding/updating dependencies |
-| `.gitignore` | Git ignore patterns | When excluding new file types |
-| `tsconfig.json` | TypeScript configuration | When changing TS settings |
-| `.env.example` | Environment variable template | When adding new env vars |
+| `CLAUDE.md` | AI assistant guide and conventions | When Claude Code usage patterns change |
 
 ---
 
 ## Development Setup
 
 ### Prerequisites
-<!-- List required software and versions -->
 ```bash
-# To be filled: e.g.,
-# Node.js >= 18.x
-# npm >= 9.x
-# PostgreSQL >= 14.x
+# Git
+# Claude Code CLI (for AI-assisted development)
 ```
 
 ### Initial Setup
@@ -89,18 +71,8 @@ This document provides comprehensive guidance for AI assistants (like Claude) wo
 git clone <repository-url>
 cd Claude
 
-# Install dependencies
-npm install  # or: yarn install, pnpm install
-
-# Set up environment variables
-cp .env.example .env
-# Edit .env with your local configuration
-
-# Run database migrations (if applicable)
-npm run migrate
-
-# Start development server
-npm run dev
+# Verify setup
+git log --oneline -5
 ```
 
 ### Environment Variables
@@ -502,8 +474,26 @@ PORT=3001 npm start
 5. **Todo list management** - Use TodoWrite to track complex multi-step tasks
 
 #### Project-Specific Notes
-<!-- Add any project-specific guidelines here -->
-*To be filled: Add specific patterns, anti-patterns, or conventions unique to this project*
+
+**Claude Code Branch Requirements:**
+- All Claude branches must follow the pattern: `claude/<description>-<session-id>`
+- Example: `claude/update-claude-md-KBcw5`
+- Pushes to branches not starting with `claude/` will fail with HTTP 403
+
+**Git Push Protocol:**
+- Always use `git push -u origin <branch-name>`
+- On network failures, retry up to 4 times with exponential backoff (2s, 4s, 8s, 16s)
+- Never push directly to `master` or `main`
+
+**Available Claude Code Skills:**
+- `session-start-hook`: Sets up a SessionStart hook to run tests/linters at session start
+
+**Working Without Package Manager:**
+- This repo has no `package.json` — skip `npm test` / `npm run lint` steps
+- Verify changes by reading files and reviewing git diff before committing
+
+**Commit Message Inclusion:**
+- Claude Code appends a session URL to each commit message footer automatically
 
 ---
 
@@ -531,7 +521,7 @@ This document should be updated whenever:
 - New tools or dependencies are added
 - Common issues are discovered and solved
 
-**Last Updated:** 2026-01-18
+**Last Updated:** 2026-02-19
 **Maintained By:** Project Team & AI Assistants
 
 ---
@@ -540,24 +530,14 @@ This document should be updated whenever:
 
 ### Essential Commands
 ```bash
-# Development
-npm install                # Install dependencies
-npm run dev               # Start development server
-npm test                  # Run tests
-npm run lint              # Run linter
-npm run build             # Build for production
-
 # Git
-git checkout -b <branch>  # Create new branch
-git status                # Check status
-git add .                 # Stage all changes
-git commit -m "message"   # Commit changes
-git push -u origin <br>   # Push to remote
-
-# Troubleshooting
-rm -rf node_modules       # Clear dependencies
-npm cache clean --force   # Clear npm cache
-npm install               # Reinstall dependencies
+git checkout -b claude/<desc>-<session-id>  # Create Claude branch
+git status                                  # Check status
+git diff                                    # Review staged/unstaged changes
+git log --oneline -20                       # View recent commits
+git add <file>                              # Stage specific file
+git commit -m "message"                     # Commit changes
+git push -u origin <branch-name>            # Push to remote (branches starting with claude/ only)
 ```
 
 ### File Locations Cheat Sheet
